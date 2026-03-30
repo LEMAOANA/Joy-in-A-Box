@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Made-To-Order — Joy in A Box | Custom Gifts & Personalised Décor</title>
+  <meta name="description" content="Order custom, personalised décor and gift boxes from Joy in A Box. Corporate orders, weddings, and special occasions welcome. Bespoke design in Lesotho." />
+  <!-- Font Awesome 6 (real icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Additional styles for made-to-order page */
+    .page-banner {
+      background: linear-gradient(135deg, #fdf8f0 0%, #f7ede2 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--mid-gray, #5e5b56);
+      margin-bottom: 1rem;
+    }
+    .breadcrumb a {
+      color: var(--terracotta, #c47b5c);
+      text-decoration: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .about-image-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,255,240,0.9);
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .value-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .value-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(196, 123, 92, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--terracotta, #c47b5c);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .process-step {
+      text-align: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--terracotta, #c47b5c);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-weight: bold;
+    }
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      color: var(--forest, #2a4b3c);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .order-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid #f0e4d6;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .section-pad {
+      padding: 4rem 0;
+    }
+    .section-pad-sm {
+      padding: 3rem 0;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--terracotta, #c47b5c);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold-light, #e6c8a0);
+      margin: 0.6rem 0 1rem;
+    }
+    .divider-center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: var(--terracotta, #c47b5c);
+      color: white;
+    }
+    .btn-outline {
+      border: 1px solid var(--terracotta, #c47b5c);
+      background: transparent;
+      color: var(--terracotta, #c47b5c);
+    }
+    .accordion-item {
+      background: white;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border: 1px solid #f0e4d6;
+    }
+    .accordion-header {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      background: white;
+      border: none;
+      text-align: left;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .accordion-body {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+      display: none;
+      color: var(--mid-gray, #5e5b56);
+      line-height: 1.6;
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+    .newsletter-strip {
+      background: #fff5e6;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid #ddd;
+      width: 280px;
+    }
+    .site-footer {
+      background: #1f2c25;
+      color: #cddcd4;
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 2rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+    }
+    .float-buttons {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 99;
+    }
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--terracotta, #c47b5c);
+      color: white;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 800px) {
+      .about-grid, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="announcement" style="background: var(--terracotta, #c47b5c); color: white; text-align: center; padding: 8px 16px; font-size: 0.8rem;">
+  <i class="fas fa-gift"></i> Free shipping on orders over M500 &nbsp;|&nbsp; <i class="fas fa-clock"></i> Custom orders: 5–10 business days &nbsp;|&nbsp; <i class="fab fa-whatsapp"></i> WhatsApp to discuss your vision
+</div>
+
+<header class="site-header" style="background: white; border-bottom: 1px solid #eae3d8;">
+  <div class="header-top" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 24px; max-width: 1400px; margin: 0 auto;">
+    <div class="header-left">
+      <button class="hamburger" id="hamburger" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;"><i class="fas fa-bars"></i></button>
+    </div>
+    <a href="index.html" class="logo-link" style="text-decoration: none; text-align: center;">
+      <div class="logo-icon"><i class="fas fa-box-open" style="font-size: 2rem; color: var(--terracotta, #c47b5c);"></i></div>
+      <span class="logo-text" style="font-size: 1.5rem; font-weight: 600; font-family: Georgia, serif; color: var(--forest, #2a4b3c);">Joy in A Box</span>
+      <span class="logo-sub" style="font-size: 0.7rem; color: var(--mid-gray, #5e5b56); display: block;">Home Décor & Lifestyle</span>
+    </a>
+    <div class="header-icons" style="display: flex; gap: 1rem;">
+      <button class="icon-btn" style="background: none; border: none; font-size: 1.2rem;"><i class="far fa-user"></i></button>
+      <button class="icon-btn" style="background: none; border: none; font-size: 1.2rem;"><i class="far fa-heart"></i></button>
+      <button class="icon-btn" style="background: none; border: none; font-size: 1.2rem; position: relative;"><i class="fas fa-shopping-bag"></i><span class="cart-badge" style="position: absolute; top: -8px; right: -12px; background: var(--terracotta); color: white; border-radius: 30px; padding: 2px 6px; font-size: 0.7rem;">3</span></button>
+    </div>
+  </div>
+  <nav class="main-nav" style="border-top: 1px solid #f0e5da;">
+    <ul class="nav-list" id="navList" style="display: flex; justify-content: center; list-style: none; gap: 2rem; padding: 0.8rem 0; margin: 0;">
+      <li class="nav-item"><a href="index.html" class="nav-link" style="text-decoration: none; color: var(--dark-charcoal);">Home</a></li>
+      <li class="nav-item"><a href="decor.html" class="nav-link" style="text-decoration: none; color: var(--dark-charcoal);">Décor <i class="fas fa-chevron-down"></i></a></li>
+      <li class="nav-item"><a href="made-to-order.html" class="nav-link active" style="text-decoration: none; color: var(--terracotta); font-weight: 600;">Made-To-Order <i class="fas fa-chevron-down"></i></a></li>
+      <li class="nav-item"><a href="fluff-snuggles.html" class="nav-link" style="text-decoration: none; color: var(--dark-charcoal);">Fluff & Snuggles <i class="fas fa-chevron-down"></i></a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link" style="text-decoration: none; color: var(--dark-charcoal);">About / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <span>Made-To-Order</span></div>
+  <h1>Made-To-Order</h1>
+  <p>Custom gifts, personalised pieces, and corporate collections — designed exactly to your vision.</p>
+</div>
+
+<!-- INTRO with online image -->
+<section class="section-pad" style="background: var(--warm-white, #fef9f0);">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-label"><i class="fas fa-pen-fancy"></i> Crafted For You</span>
+        <h2>Every Order, One of a Kind</h2>
+        <div class="divider"></div>
+        <p>At Joy in A Box, we believe the most meaningful gifts are the ones made specifically for someone. Our made-to-order service lets you customise every detail — from the products inside to the ribbon colour and handwritten card.</p>
+        <p>Whether you're gifting one person or three hundred, our team is here to bring your vision to life with care, creativity, and craftsmanship.</p>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-palette"></i></div>
+            <div class="value-text">
+              <strong>Fully Customisable</strong>
+              <p>Choose products, colours, packaging style, and personal message.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-bolt"></i></div>
+            <div class="value-text">
+              <strong>5–10 Business Days</strong>
+              <p>Standard turnaround. Express options available upon request.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-box"></i></div>
+            <div class="value-text">
+              <strong>Beautifully Packaged</strong>
+              <p>Every custom order arrives in our signature gift-ready box.</p>
+            </div>
+          </div>
+        </div>
+        <a href="contact.html#contact-form" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Start Your Order</a>
+      </div>
+      <div class="about-image-wrap">
+        <div class="about-image-main">
+          <img src="https://picsum.photos/id/26/600/450" alt="Custom gift box packaging" style="width:100%; height:100%; object-fit:cover; border-radius:28px;">
+        </div>
+        <div class="about-image-accent"><i class="fas fa-quote-left"></i> "Every box tells a story"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-pad" id="process">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:4rem;">
+      <span class="section-label"><i class="fas fa-cogs"></i> The Process</span>
+      <h2>How Made-To-Order Works</h2>
+      <div class="divider divider-center"></div>
+      <p style="max-width:520px;margin:0 auto;color:var(--mid-gray);">Four simple steps from your idea to a beautifully crafted custom piece delivered to your door.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-icon"><i class="fas fa-comment-dots"></i></div>
+        <h4>Share Your Vision</h4>
+        <p>Fill out our order form or WhatsApp us with your idea, occasion, and budget. The more detail, the better!</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-icon"><i class="fas fa-drafting-compass"></i></div>
+        <h4>We Design It</h4>
+        <p>Our team curates the perfect product selection and packaging design based on your brief. We'll share a mock-up for approval.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-icon"><i class="fas fa-hands"></i></div>
+        <h4>We Craft It</h4>
+        <p>Once approved, we source, assemble, and hand-finish your order with care. Quality is checked at every stage.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-icon"><i class="fas fa-truck-fast"></i></div>
+        <h4>Delivered with Joy</h4>
+        <p>Your custom order is shipped or ready for collection, perfectly packaged and ready to delight its recipient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM GIFT BOXES -->
+<section class="section-pad" style="background: var(--warm-white, #fef9f0);" id="custom-gifts">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <span class="section-label"><i class="fas fa-gift"></i> Custom Gift Boxes</span>
+      <h2>Build Your Box</h2>
+      <div class="divider divider-center"></div>
+      <p style="max-width:500px;margin:0 auto;color:var(--mid-gray);">Choose from our curated starter packages or go fully bespoke. Prices start from M250.</p>
+    </div>
+    <div class="grid-3">
+      <div class="order-card">
+        <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fas fa-champagne-glasses"></i></div>
+        <h3 style="font-family: Georgia, serif;">The Occasion Box</h3>
+        <p style="font-size:0.85rem;color:var(--mid-gray);margin:1rem 0;">Perfect for birthdays, anniversaries, graduations. Includes 3–5 curated items + personalised card.</p>
+        <ul style="font-size:0.85rem;margin:1rem 0;list-style:none;">
+          <li><i class="fas fa-check-circle" style="color:var(--terracotta);"></i> Customisable product selection</li>
+          <li><i class="fas fa-check-circle" style="color:var(--terracotta);"></i> Handwritten gift card</li>
+          <li><i class="fas fa-check-circle" style="color:var(--terracotta);"></i> Signature ribbon & tissue</li>
+          <li><strong>From M350</strong></li>
+        </ul>
+        <a href="contact.html#contact-form" class="btn btn-outline" style="display:block;text-align:center;">Order Now</a>
+      </div>
+
+      <div class="order-card" style="border:2px solid var(--terracotta);">
+        <span style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--terracotta);color:white;font-size:0.7rem;padding:0.3rem 0.8rem;border-radius:20px;"><i class="fas fa-star"></i> Most Popular</span>
+        <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fas fa-crown"></i></div>
+        <h3 style="font-family: Georgia, serif;">The Luxury Box</h3>
+        <p style="font-size:0.85rem;color:var(--mid-gray);margin:1rem 0;">A premium full-curation experience. 5–8 luxury items, custom theme, premium packaging.</p>
+        <ul style="font-size:0.85rem;margin:1rem 0;list-style:none;">
+          <li><i class="fas fa-gem" style="color:var(--terracotta);"></i> Premium product curation</li>
+          <li><i class="fas fa-palette"></i> Custom colour theme</li>
+          <li><i class="fas fa-ribbon"></i> Velvet ribbon + wax seal</li>
+          <li><strong>From M650</strong></li>
+        </ul>
+        <a href="contact.html#contact-form" class="btn btn-primary" style="display:block;text-align:center;">Order Now</a>
+      </div>
+
+      <div class="order-card" id="corporate">
+        <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fas fa-building"></i></div>
+        <h3 style="font-family: Georgia, serif;">The Corporate Box</h3>
+        <p style="font-size:0.85rem;color:var(--mid-gray);margin:1rem 0;">Branded corporate gift sets for clients and employees. MOQ: 20 units. Logo branding available.</p>
+        <ul style="font-size:0.85rem;margin:1rem 0;list-style:none;">
+          <li><i class="fas fa-trademark"></i> Custom logo branding</li>
+          <li><i class="fas fa-chart-line"></i> Bulk pricing available</li>
+          <li><i class="fas fa-boxes"></i> Minimum 20 units</li>
+          <li><strong>From M280/unit</strong></li>
+        </ul>
+        <a href="contact.html#contact-form" class="btn btn-outline" style="display:block;text-align:center;">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS & WEDDINGS with online images -->
+<section class="section-pad" id="events">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:4rem;">
+      <div>
+        <span class="section-label"><i class="fas fa-calendar-heart"></i> Events & Weddings</span>
+        <h2>Make Your Event Unforgettable</h2>
+        <div class="divider"></div>
+        <p>From intimate birthday gatherings to grand weddings, Joy in A Box creates stunning custom décor, favours, and gift sets that align perfectly with your event theme and aesthetic.</p>
+        <ul style="margin:1.5rem 0;display:flex;flex-direction:column;gap:0.75rem;">
+          <li style="display:flex;align-items:center;gap:0.8rem;"><i class="fas fa-ring" style="color:var(--terracotta);"></i> <span><strong>Weddings:</strong> Bridal party gifts, guest favours, table centrepieces</span></li>
+          <li style="display:flex;align-items:center;gap:0.8rem;"><i class="fas fa-birthday-cake" style="color:var(--terracotta);"></i> <span><strong>Birthdays:</strong> Themed gift boxes, party décor, milestone celebrations</span></li>
+          <li style="display:flex;align-items:center;gap:0.8rem;"><i class="fas fa-briefcase" style="color:var(--terracotta);"></i> <span><strong>Corporate Events:</strong> Branded gifts, employee appreciation, product launches</span></li>
+          <li style="display:flex;align-items:center;gap:0.8rem;"><i class="fas fa-baby-carriage" style="color:var(--terracotta);"></i> <span><strong>Baby Showers:</strong> Gender-neutral or themed baby gift hampers</span></li>
+        </ul>
+        <p style="font-size:0.85rem;color:var(--mid-gray);font-style:italic;">We recommend placing event orders at least 3 weeks in advance. Contact us to discuss your requirements.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="contact.html#contact-form" class="btn btn-primary"><i class="fas fa-envelope"></i> Enquire Now</a>
+          <a href="https://wa.me/26650001234" target="_blank" class="btn btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="aspect-ratio:1; border-radius:24px; overflow:hidden;">
+          <img src="https://picsum.photos/id/30/300/300" alt="Wedding favours" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="aspect-ratio:1; border-radius:24px; overflow:hidden;">
+          <img src="https://picsum.photos/id/29/300/300" alt="Birthday gift box" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="aspect-ratio:1; border-radius:24px; overflow:hidden;">
+          <img src="https://picsum.photos/id/127/300/300" alt="Baby shower hamper" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div style="aspect-ratio:1; border-radius:24px; overflow:hidden;">
+          <img src="https://picsum.photos/id/20/300/300" alt="Corporate gift set" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section-pad-sm" style="background: var(--warm-white, #fef9f0);">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <span class="section-label"><i class="fas fa-question-circle"></i> Got Questions?</span>
+      <h2>Frequently Asked</h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div id="faq">
+      <div class="accordion-item open">
+        <button class="accordion-header">How far in advance should I order? <i class="fas fa-plus"></i></button>
+        <div class="accordion-body">For standard custom orders, we recommend at least 5–7 business days. For large event orders (50+ units), please allow 3–4 weeks. Rush orders may be possible — contact us to discuss availability.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">Can I see a mock-up before production? <i class="fas fa-plus"></i></button>
+        <div class="accordion-body">Absolutely! For all orders above M500, we provide a digital mock-up of the packaging and product layout for your approval before we begin production. Changes can be made at this stage at no extra cost.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">What is the minimum order quantity for corporate orders? <i class="fas fa-plus"></i></button>
+        <div class="accordion-body">Our minimum order for corporate and branded gift boxes is 20 units. Discounts apply for larger quantities. Please <a href="contact.html#contact-form" style="color:var(--terracotta);">contact us</a> for a custom quote based on your requirements.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">Do you offer delivery for large event orders? <i class="fas fa-plus"></i></button>
+        <div class="accordion-body">Yes! We offer delivery throughout Lesotho and can arrange courier services to South Africa and neighbouring countries. Delivery fees depend on quantity and destination. Bulk orders may qualify for free delivery within Maseru.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">What payment methods do you accept? <i class="fas fa-plus"></i></button>
+        <div class="accordion-body">We accept M-Pesa, bank EFT, and cash on collection. For large orders, a 50% deposit is required upfront with the balance due on delivery. We'll confirm payment details upon order confirmation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <h2><i class="fas fa-gift"></i> Get Custom Inspiration</h2>
+  <p>Subscribe for gift ideas, seasonal collections, and early access to new made-to-order options.</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed! 🎁 Thank you.');">
+    <input type="email" placeholder="Your email address" required />
+    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Subscribe</button>
+  </form>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;">
+        <div class="logo-icon"><i class="fas fa-box-open"></i></div>
+        <div><span class="logo-text" style="color:white; font-size:1.2rem;">Joy in A Box</span><br><span class="logo-sub" style="color:#cddcd4;">Home Décor & Lifestyle</span></div>
+      </div>
+      <p class="footer-desc">Bringing warmth, personality, and pure joy into your space through thoughtfully curated and handcrafted home décor products.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul style="list-style:none;">
+        <li><a href="index.html" style="color:#cddcd4; text-decoration:none;">Home</a></li>
+        <li><a href="decor.html" style="color:#cddcd4; text-decoration:none;">Décor Collection</a></li>
+        <li><a href="made-to-order.html" style="color:#cddcd4; text-decoration:none;">Made-To-Order</a></li>
+        <li><a href="fluff-snuggles.html" style="color:#cddcd4; text-decoration:none;">Fluff & Snuggles</a></li>
+        <li><a href="contact.html" style="color:#cddcd4; text-decoration:none;">About & Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Customer Care</h5>
+      <ul style="list-style:none;">
+        <li><a href="#" style="color:#cddcd4; text-decoration:none;">Shipping & Delivery</a></li>
+        <li><a href="#" style="color:#cddcd4; text-decoration:none;">Returns Policy</a></li>
+        <li><a href="#" style="color:#cddcd4; text-decoration:none;">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div><i class="fas fa-phone-alt"></i> <span>+266 5000 1234</span></div>
+      <div><i class="fas fa-envelope"></i> <span>hello@joyinabox.co.ls</span></div>
+      <div><i class="fas fa-map-marker-alt"></i> <span>Maseru, Lesotho</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Joy in A Box. All rights reserved.</p>
+    <div style="display:flex;gap:1.5rem;"><a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none;">Privacy Policy</a><a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none;">Terms</a></div>
+  </div>
+</footer>
+
+<div class="float-buttons">
+  <button class="float-btn float-whatsapp" onclick="window.open('https://wa.me/26650001234','_blank')"><i class="fab fa-whatsapp"></i></button>
+  <button class="float-btn float-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+</div>
+
+<script>
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const navList = document.getElementById('navList');
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      navList.classList.toggle('open');
+      if (navList.style.display === 'flex') navList.style.display = '';
+      else navList.style.display = 'flex';
+    });
+  }
+
+  // Scroll to top
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (scrollBtn) scrollBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+
+  // Accordion functionality
+  document.querySelectorAll('.accordion-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+      const icon = btn.querySelector('i');
+      if (icon) {
+        if (item.classList.contains('open')) {
+          icon.className = 'fas fa-minus';
+        } else {
+          icon.className = 'fas fa-plus';
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>

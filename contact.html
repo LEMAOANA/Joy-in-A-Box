@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Contact — Joy in A Box | Home Décor & Lifestyle</title>
+  <meta name="description" content="Learn about Joy in A Box — our story, values, and team. Get in touch for orders, collaborations, or questions. Based in Maseru, Lesotho." />
+  <!-- Font Awesome 6 (real icons, no emojis) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Additional inline styles to complement external CSS - ensures proper display even if external CSS missing */
+    .page-banner {
+      background: linear-gradient(135deg, #fdf8f0 0%, #f7ede2 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--mid-gray, #5e5b56);
+      margin-bottom: 1rem;
+    }
+    .breadcrumb a {
+      color: var(--terracotta, #c47b5c);
+      text-decoration: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .about-image-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,255,240,0.9);
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .value-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .value-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .value-icon {
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      background: rgba(196, 123, 92, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info-block {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--warm-white, #fef9f0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--terracotta, #c47b5c);
+    }
+    .contact-form-wrap {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--dark-charcoal, #2f2e2b);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e2dcd4;
+      border-radius: 48px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .form-group textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 100px;
+    }
+    .stats-strip {
+      background: var(--terracotta, #c47b5c);
+      padding: 3rem 0;
+      color: white;
+    }
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+    }
+    .newsletter-strip {
+      background: #fff5e6;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid #ddd;
+      width: 280px;
+    }
+    @media (max-width: 800px) {
+      .about-grid, .contact-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .btn-terracotta {
+      background: var(--terracotta, #c47b5c);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .site-footer {
+      background: #1f2c25;
+      color: #cddcd4;
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 24px;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 2rem;
+    }
+    .float-buttons {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 99;
+    }
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--terracotta, #c47b5c);
+      color: white;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="announcement">
+  <i class="fas fa-gift" style="margin-right: 6px;"></i> Free shipping on orders over M500 &nbsp;|&nbsp; <i class="fab fa-whatsapp"></i> WhatsApp us for quick replies &nbsp;|&nbsp; Custom orders open <i class="fas fa-star-of-life"></i>
+</div>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-left">
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <a href="index.html" class="logo-link">
+      <div class="logo-icon"><i class="fas fa-box-open"></i></div>
+      <span class="logo-text">Joy in A Box</span>
+      <span class="logo-sub">Home Décor & Lifestyle</span>
+    </a>
+    <div class="header-icons">
+      <button class="icon-btn"><i class="far fa-user"></i></button>
+      <button class="icon-btn"><i class="far fa-heart"></i></button>
+      <button class="icon-btn" style="position:relative;"><i class="fas fa-shopping-bag"></i><span class="cart-badge">3</span></button>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <ul class="nav-list" id="navList">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="decor.html" class="nav-link">Décor <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="decor.html#wall">Wall Art & Prints</a>
+          <a href="decor.html#candles">Candles & Scents</a>
+          <a href="decor.html#vases">Vases & Planters</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="made-to-order.html" class="nav-link">Made-To-Order <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="made-to-order.html#custom-gifts">Custom Gift Boxes</a>
+          <a href="made-to-order.html#corporate">Corporate Orders</a>
+          <a href="made-to-order.html#events">Events & Weddings</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="fluff-snuggles.html" class="nav-link">Fluff & Snuggles <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="fluff-snuggles.html#plush">Plush Toys</a>
+          <a href="fluff-snuggles.html#blankets">Blankets & Throws</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="contact.html" class="nav-link active">About / Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PAGE BANNER with online image -->
+<div class="page-banner" style="background: linear-gradient(135deg, #fdf8f0 0%, #f7ede2 100%);">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <span>About & Contact</span></div>
+  <h1>About Joy in A Box</h1>
+  <p>Our story, values, and how to reach us — we'd love to hear from you.</p>
+</div>
+
+<!-- ABOUT US with online photo -->
+<section class="section-pad" id="about" style="background:var(--warm-white, #fef9f0);">
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 24px;">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-image-main">
+          <img src="https://picsum.photos/id/30/600/450" alt="Joy in A Box studio interior" style="width:100%; height:100%; object-fit:cover; border-radius:28px;">
+        </div>
+        <div class="about-image-accent"><i class="fas fa-quote-left"></i> "Spaces that feel like you"</div>
+      </div>
+      <div>
+        <span class="section-label"><i class="fas fa-leaf"></i> Our Story</span>
+        <h2>Born from a Love of Beautiful Spaces</h2>
+        <div class="divider" style="width:60px; height:3px; background: var(--gold-light, #e6c8a0); margin:0.6rem 0 1rem;"></div>
+        <p>Joy in A Box was founded in Maseru, Lesotho, with a single belief: that every home deserves to feel intentional, warm, and full of personality. What began as a small passion project — curating gift boxes for friends and family — quickly grew into a full-fledged home décor and lifestyle brand.</p>
+        <p>Today, we serve thousands of customers across Lesotho and Southern Africa, offering everything from elegant wall art and handcrafted candles to custom gift boxes and cosy plush collections — all wrapped in our signature Joy in A Box packaging.</p>
+        <p>At our core, we are a team of home-lovers, gift enthusiasts, and small-business champions who believe that beauty, thoughtfulness, and joy belong in every space and every gift.</p>
+
+        <div class="value-list" style="margin-top:2rem;">
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-seedling"></i></div>
+            <div class="value-text">
+              <strong>Local First</strong>
+              <p>We proudly source from Basotho artisans and local suppliers wherever possible.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-recycle"></i></div>
+            <div class="value-text">
+              <strong>Eco-Conscious</strong>
+              <p>Our packaging is recyclable and we actively reduce waste in our fulfilment process.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fas fa-hand-sparkles"></i></div>
+            <div class="value-text">
+              <strong>Made with Care</strong>
+              <p>Every order is packed by hand and checked for quality before it leaves our door.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div><span class="stat-num">2,400+</span><p class="stat-label">Happy Customers</p></div>
+    <div><span class="stat-num">6</span><p class="stat-label">Years in Business</p></div>
+    <div><span class="stat-num">1,200+</span><p class="stat-label">Custom Orders Delivered</p></div>
+    <div><span class="stat-num">50+</span><p class="stat-label">Local Artisans Supported</p></div>
+  </div>
+</div>
+
+<!-- MEET THE TEAM with online photos instead of emojis -->
+<section class="section-pad" style="background: white;">
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 24px;">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <span class="section-label"><i class="fas fa-users"></i> The People Behind the Joy</span>
+      <h2>Meet Our Team</h2>
+      <div class="divider divider-center" style="width:60px; height:3px; background: var(--gold-light, #e6c8a0); margin:0.6rem auto 1rem;"></div>
+    </div>
+    <div class="grid-3" style="gap:2.5rem;">
+
+      <div style="text-align:center;">
+        <div style="width:140px;height:140px;border-radius:50%;margin:0 auto 1.2rem; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Palesa Mokoena" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <h4 style="font-family:var(--font-serif, Georgia);font-size:1.3rem;margin-bottom:0.2rem;">Palesa Mokoena</h4>
+        <p style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta, #c47b5c);font-weight:600;margin-bottom:0.75rem;">Founder & Creative Director</p>
+        <p style="font-size:0.88rem;color:var(--mid-gray, #5e5b56);line-height:1.7;">The heart and vision behind Joy in A Box. Palesa started the brand in her living room in 2019 and hasn't looked back since.</p>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="width:140px;height:140px;border-radius:50%;margin:0 auto 1.2rem; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Thabo Lesoli" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <h4 style="font-family:var(--font-serif, Georgia);font-size:1.3rem;margin-bottom:0.2rem;">Thabo Lesoli</h4>
+        <p style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta, #c47b5c);font-weight:600;margin-bottom:0.75rem;">Operations & Logistics Manager</p>
+        <p style="font-size:0.88rem;color:var(--mid-gray, #5e5b56);line-height:1.7;">Thabo makes sure every single order arrives on time, intact, and beautifully packaged. He's the backbone of our fulfilment process.</p>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="width:140px;height:140px;border-radius:50%;margin:0 auto 1.2rem; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Nthabiseng Khotle" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <h4 style="font-family:var(--font-serif, Georgia);font-size:1.3rem;margin-bottom:0.2rem;">Nthabiseng Khotle</h4>
+        <p style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta, #c47b5c);font-weight:600;margin-bottom:0.75rem;">Lead Designer & Stylist</p>
+        <p style="font-size:0.88rem;color:var(--mid-gray, #5e5b56);line-height:1.7;">Nthabiseng curates every product collection and designs custom orders. Her eye for colour, texture, and composition is unmatched.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section-pad" style="background:var(--warm-white, #fef9f0);" id="contact-form">
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 24px;">
+    <div class="text-center" style="margin-bottom:3rem;">
+      <span class="section-label"><i class="fas fa-envelope-open-text"></i> We'd Love to Hear from You</span>
+      <h2>Get in Touch</h2>
+      <div class="divider divider-center" style="width:60px; height:3px; background: var(--gold-light, #e6c8a0); margin:0.6rem auto 1rem;"></div>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="contact-info-block">
+        <h3><i class="fas fa-address-card"></i> Contact Information</h3>
+        <p>Reach out through any of the channels below or fill out the form and we'll get back to you within 24 hours.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-detail-text">
+            <strong>Address</strong>
+            <span>Kingsway Road, Central Maseru<br>Maseru, Lesotho 100</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-detail-text">
+            <strong>Phone / WhatsApp</strong>
+            <span>+266 5000 1234</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>hello@joyinabox.co.ls</span>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-detail-text">
+            <strong>Business Hours</strong>
+            <span>Monday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 2:00 PM<br>Sunday: Closed</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <p style="font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;color:var(--terracotta, #c47b5c);margin-bottom:0.75rem;"><i class="fas fa-share-alt"></i> Follow Us</p>
+          <div style="display:flex;gap:0.8rem;">
+            <a href="#" class="social-link" style="background: var(--terracotta, #c47b5c); color: white;"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" style="background: var(--terracotta, #c47b5c); color: white;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" style="background: var(--terracotta, #c47b5c); color: white;"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-link" style="background: var(--terracotta, #c47b5c); color: white;"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrap">
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Palesa" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Mokoena" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="palesa@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+266 5000 0000" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Select a topic...</option>
+              <option value="general">General Enquiry</option>
+              <option value="order">Order Enquiry</option>
+              <option value="custom">Custom / Made-to-Order</option>
+              <option value="corporate">Corporate Order</option>
+              <option value="event">Event / Wedding</option>
+              <option value="returns">Returns & Refunds</option>
+              <option value="collab">Collaboration / Wholesale</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help you..." required></textarea>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+            <input type="checkbox" id="newsletter" name="newsletter" />
+            <label for="newsletter" style="font-size:0.85rem;color:var(--mid-gray, #5e5b56);cursor:pointer;"><i class="far fa-envelope"></i> Subscribe me to the Joy in A Box newsletter for deals and new arrivals</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:1rem; background: var(--terracotta, #c47b5c); border: none; border-radius: 48px; color: white; font-weight: 600;"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+        <div id="formSuccess" style="display:none; background: var(--forest, #2a4b3c); color: white; padding: 1.8rem; border-radius: 28px; text-align: center; margin-top: 1rem;">
+          <div style="font-size: 2.8rem; margin-bottom: 0.8rem;"><i class="fas fa-check-circle"></i></div>
+          <h4 style="font-family: var(--font-serif, Georgia); color: white; margin-bottom: 0.5rem;">Message Sent!</h4>
+          <p style="font-size: 0.9rem;">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP PLACEHOLDER with online image & real icons -->
+<section style="background: #f0ede8; padding: 4rem 2rem; text-align: center;">
+  <div class="container" style="max-width:1280px; margin:0 auto;">
+    <span class="section-label"><i class="fas fa-location-dot"></i> Find Us</span>
+    <h3 style="margin-bottom: 1rem;">Visit Our Studio in Maseru</h3>
+    <p style="color: var(--mid-gray, #5e5b56); margin-bottom: 2rem;">We welcome studio visits by appointment. Contact us to schedule a visit.</p>
+    <div style="background: #e2dcd4; border-radius: 32px; overflow: hidden; max-width: 900px; margin: 0 auto; box-shadow: 0 8px 24px rgba(0,0,0,0.05);">
+      <img src="https://picsum.photos/id/104/900/350" alt="Maseru map location" style="width:100%; height: auto; object-fit: cover;">
+      <div style="padding: 1.8rem; background: white;">
+        <i class="fas fa-map-pin" style="font-size: 1.8rem; color: var(--terracotta, #c47b5c);"></i>
+        <p style="font-size: 1rem; font-family: var(--font-serif, Georgia); margin: 0.5rem 0;"><strong>Kingsway Road, Central Maseru, Lesotho</strong></p>
+        <a href="https://maps.google.com/?q=Maseru+Lesotho" target="_blank" rel="noopener" class="btn btn-terracotta" style="display: inline-block; margin-top: 0.8rem; background: var(--terracotta, #c47b5c);"><i class="fas fa-external-link-alt"></i> Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <h2><i class="fas fa-envelope-open-text"></i> Stay Connected</h2>
+  <p>Subscribe for new arrivals, exclusive offers, and home décor inspiration.</p>
+  <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing! 💌 Stay tuned for joyful updates.');">
+    <input type="email" placeholder="Your email address" required />
+    <button type="submit" class="btn btn-primary" style="background: var(--terracotta, #c47b5c); border: none;"><i class="fas fa-paper-plane"></i> Subscribe</button>
+  </form>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;">
+        <div class="logo-icon"><i class="fas fa-box-open"></i></div>
+        <div><span class="logo-text">Joy in A Box</span><br><span class="logo-sub">Home Décor & Lifestyle</span></div>
+      </div>
+      <p class="footer-desc">Bringing warmth, personality, and pure joy into your space through thoughtfully curated and handcrafted home décor products.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="decor.html">Décor Collection</a></li>
+        <li><a href="made-to-order.html">Made-To-Order</a></li>
+        <li><a href="fluff-snuggles.html">Fluff & Snuggles</a></li>
+        <li><a href="contact.html">About & Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Customer Care</h5>
+      <ul>
+        <li><a href="#">Shipping & Delivery</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Track My Order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+266 5000 1234</span></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> <span>hello@joyinabox.co.ls</span></div>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>Maseru, Lesotho</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Joy in A Box. All rights reserved.</p>
+    <div style="display:flex;gap:1.5rem;"><a href="#" style="color:rgba(255,255,255,0.4);">Privacy Policy</a><a href="#" style="color:rgba(255,255,255,0.4);">Terms</a></div>
+  </div>
+</footer>
+
+<div class="float-buttons">
+  <button class="float-btn float-whatsapp" onclick="window.open('https://wa.me/26650001234','_blank')"><i class="fab fa-whatsapp"></i></button>
+  <button class="float-btn float-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+</div>
+
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navList = document.getElementById('navList');
+  if (hamburger) {
+    hamburger.addEventListener('click', () => navList.classList.toggle('open'));
+  }
+
+  // Scroll to top button visibility
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (scrollBtn) {
+      scrollBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+    }
+  });
+
+  // Contact form handler
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const successDiv = document.getElementById('formSuccess');
+    form.style.display = 'none';
+    successDiv.style.display = 'block';
+    // Optionally reset after 4 seconds
+    setTimeout(() => {
+      form.reset();
+      form.style.display = 'block';
+      successDiv.style.display = 'none';
+    }, 4000);
+  }
+</script>
+</body>
+</html>
